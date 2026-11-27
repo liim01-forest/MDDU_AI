@@ -85,7 +85,7 @@ class SearchFilters:
     approval_no: str
     start_date: date | None
     end_date: date | None
-    max_pages: int
+    max_pages: int | None
     request_delay: float
 
 
@@ -2347,7 +2347,7 @@ def main() -> None:
     manufacturer = ""
     approval_no = ""
     date_range = ()
-    max_pages = 3
+    max_pages = None
     request_delay = 0.5
     clear = False
 
@@ -2359,7 +2359,7 @@ def main() -> None:
         approval_no=approval_no.strip(),
         start_date=start_date,
         end_date=end_date,
-        max_pages=int(max_pages),
+        max_pages=max_pages,
         request_delay=float(request_delay),
     )
 
@@ -2457,7 +2457,7 @@ def main() -> None:
     elif active_page == "설정/로그":
         st.subheader("설정 / 로그")
         cols = st.columns(2)
-        cols[0].metric("최대 페이지 수", filters.max_pages)
+        cols[0].metric("수집 범위", "전체 검색 결과")
         cols[1].metric("요청 간격", f"{filters.request_delay:.1f}초")
 
         st.info(
